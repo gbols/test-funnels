@@ -1,0 +1,90 @@
+import { google } from 'googleapis';
+import { EmailProvider } from '../../databaseTypes/db';
+import { SelectableMerchantSetting } from '../merchants/merchant.dto';
+import { CreateEmailProviderDto, UpdateableEmailProvider, SelectableEmailProvider, CallBackOptions, QueryableEmailProvider, SelectableEmailProviderWithMerchant } from './email-providers.dto';
+import { Credentials } from 'google-auth-library';
+import { KyselyDB } from 'src/database/database';
+import { ConfigService } from '@nestjs/config';
+import { MerchantsService } from '../merchants/merchants.service';
+import { TransactionsService } from '../transactions/transactions.service';
+import { BanksParserService } from './bank-parser.service';
+import { SettingsService } from '../settings/settings.service';
+import { DbManager } from '../shared/dbOrTx';
+import { Options } from 'src/types/options.types';
+import { PaginationResult, PaginationService } from '../shared/pagination';
+export declare class EmailProvidersService {
+    private readonly db;
+    private readonly configService;
+    private readonly merchantsService;
+    private readonly transactionsService;
+    private readonly banksParserService;
+    private readonly settingsService;
+    private readonly dbManager;
+    private readonly paginationService;
+    baseFields: (keyof EmailProvider)[];
+    readonly model = "emailProvider";
+    readonly globalPrefix = "Funnels_";
+    constructor(db: KyselyDB, configService: ConfigService, merchantsService: MerchantsService, transactionsService: TransactionsService, banksParserService: BanksParserService, settingsService: SettingsService, dbManager: DbManager, paginationService: PaginationService);
+    getRedirectUri(credential: any): any;
+    getOAuthClientConfig(): {
+        oAuth2Client: import("google-auth-library").OAuth2Client;
+        credential: any;
+    };
+    getOAuthClient(query?: CallBackOptions): Promise<string>;
+    storeToken({ code, state }: {
+        code: string;
+        state: string;
+    }): Promise<Credentials>;
+    createLabelAndFilter(emailProvider: SelectableEmailProvider, merchant: SelectableMerchantSetting, options?: Options): Promise<string | null | undefined>;
+    stopGmailWatch(gmail: ReturnType<typeof google.gmail>, merchant?: SelectableMerchantSetting, options?: Options): Promise<import("googleapis-common").GaxiosResponseWithHTTP2<void> | undefined>;
+    startGmailWatch(gmail: ReturnType<typeof google.gmail>, labelId: string, merchant?: SelectableMerchantSetting, options?: Options): Promise<import("googleapis-common").GaxiosResponseWithHTTP2<import("googleapis").gmail_v1.Schema$WatchResponse>>;
+    create(emailProviderDto: CreateEmailProviderDto, options?: Options): Promise<{
+        createdAt: Date;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        accessToken: string;
+        expiryDate: string;
+        historyId: string | null;
+        refreshToken: string;
+        refreshTokenExpiresIn: number;
+        scope: string;
+        stopWatch: boolean;
+        tokenType: string;
+    }>;
+    update(reference: string, updateEmailProviderDto: UpdateableEmailProvider, options?: Options): Promise<{
+        createdAt: Date;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        accessToken: string;
+        expiryDate: string;
+        historyId: string | null;
+        refreshToken: string;
+        refreshTokenExpiresIn: number;
+        scope: string;
+        stopWatch: boolean;
+        tokenType: string;
+    }>;
+    findAll(options: QueryableEmailProvider): Promise<PaginationResult<SelectableEmailProviderWithMerchant>>;
+    findOne(reference: string): Promise<{
+        createdAt: Date;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        accessToken: string;
+        expiryDate: string;
+        historyId: string | null;
+        refreshToken: string;
+        refreshTokenExpiresIn: number;
+        scope: string;
+        stopWatch: boolean;
+        tokenType: string;
+    }>;
+    processCreditTransaction(token: string, historyData: {
+        emailAddress: string;
+        historyId: string;
+    }): Promise<true | undefined>;
+    resetConfigurationHandler(merchantReference: string): Promise<void>;
+    resetConfiguration(reference: string, options?: Options): Promise<void>;
+}

@@ -1,0 +1,84 @@
+import { Customer } from '../../databaseTypes/db';
+import { KyselyDB } from '../../database/database';
+import { CreateCustomerDto, QueryableCustomer, UpdateableCustomer, SelectableCustomer } from './customer.dto';
+import { PaginationResult } from '../shared/pagination';
+import { PaginationService } from '../shared/pagination';
+import { DbManager } from '../shared/dbOrTx';
+import { Options } from 'src/types/options.types';
+import { SelectableMerchantUserSetting } from '../merchant-user/merchant-user.dto';
+export declare class CustomerService {
+    private db;
+    private readonly paginationService;
+    private readonly dbManager;
+    baseFields: (keyof Customer)[];
+    readonly model = "customer";
+    constructor(db: KyselyDB, paginationService: PaginationService, dbManager: DbManager);
+    getMerchant(publicKey: string): Promise<{
+        createdAt: Date;
+        reference: string;
+        termsAndConditions: boolean;
+        updatedAt: Date;
+        metadata: import("../../databaseTypes/db").JsonValue;
+        businessName: string;
+        businessRegistrationNumber: string | null;
+        businessRegistrationNumberVerificationStatus: boolean;
+        businessType: "basic" | "commerce" | "hospitality";
+        prefix: string;
+        privateKey: string;
+        publicKey: string;
+        refereeFunded: boolean;
+        referralCode: string | null;
+        registrationCertificate: string | null;
+        tin: string | null;
+        tinVerificationStatus: boolean | null;
+    }>;
+    create(createCustomerDto: CreateCustomerDto, merchantUser: SelectableMerchantUserSetting, options?: Options): Promise<{
+        createdAt: Date;
+        email: string | null;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        phone: string | null;
+        name: string | null;
+        address: string | null;
+        consent: boolean;
+        isDeleted: Date | null;
+    }>;
+    findAll(options: QueryableCustomer): Promise<PaginationResult<SelectableCustomer>>;
+    findOne(reference: string, merchantReference: string): Promise<{
+        createdAt: Date;
+        email: string | null;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        phone: string | null;
+        name: string | null;
+        address: string | null;
+        consent: boolean;
+        isDeleted: Date | null;
+    }>;
+    update(reference: string, merchantReference: string, updateCustomerDto: UpdateableCustomer): Promise<{
+        createdAt: Date;
+        email: string | null;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        phone: string | null;
+        name: string | null;
+        address: string | null;
+        consent: boolean;
+        isDeleted: Date | null;
+    }>;
+    remove(reference: string, merchantReference: string): Promise<{
+        createdAt: Date;
+        email: string | null;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        phone: string | null;
+        name: string | null;
+        address: string | null;
+        consent: boolean;
+        isDeleted: Date | null;
+    }>;
+}

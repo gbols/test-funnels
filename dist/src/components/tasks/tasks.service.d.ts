@@ -1,0 +1,37 @@
+import { OnModuleInit } from '@nestjs/common';
+import { EmailProvidersService } from '../email-providers/email-providers.service';
+import { KyselyDB } from 'src/database/database';
+import { TransactionsService } from '../transactions/transactions.service';
+import { SelectableTransaction } from '../transactions/transaction.dto';
+import { InvoiceService } from '../invoices/invoice.service';
+import { SelectableInvoice } from '../invoices/invoice.dto';
+import { ActionService } from '../action/action.service';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import { SelectableAction, UpdateableActionWithContent } from '../action/action.dto';
+import { WalletService } from '../wallet/wallet.service';
+import { Options } from 'src/types/options.types';
+export declare class TasksService implements OnModuleInit {
+    private readonly emailProviderService;
+    private readonly transactionsService;
+    private readonly invoiceService;
+    private readonly actionService;
+    private readonly eventEmitter;
+    private readonly db;
+    private readonly walletService;
+    private readonly logger;
+    readonly globalPrefix = "Funnels_";
+    constructor(emailProviderService: EmailProvidersService, transactionsService: TransactionsService, invoiceService: InvoiceService, actionService: ActionService, eventEmitter: EventEmitter2, db: KyselyDB, walletService: WalletService);
+    onModuleInit(): void;
+    handleActions(page?: number): Promise<void>;
+    handleGMailWatchRefresh(page?: number): Promise<void>;
+    deleteStaleLinkedTransactions(): Promise<void>;
+    handlePostTransaction(): Promise<void>;
+    handleReceiptActions(action: UpdateableActionWithContent): Promise<void>;
+    handleEmailActions(action: SelectableAction): void;
+    handleSMSActions(action: SelectableAction): void;
+    handleWhatsAppActions(action: SelectableAction): void;
+    handleWebhookActions(action: SelectableAction): void;
+    handleCreditMerchantWallet(invoice: SelectableInvoice, options?: Options): Promise<void>;
+    handleManualAutoTransaction(transactions: SelectableTransaction[]): Promise<void>;
+    handleLinkedTransaction(transactions: SelectableTransaction[]): Promise<void>;
+}

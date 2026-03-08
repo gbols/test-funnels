@@ -1,0 +1,76 @@
+import { Product } from '../../databaseTypes/db';
+import { KyselyDB } from '../../database/database';
+import { CreateProductDto, QueryableProduct, UpdateableProduct, SelectableProduct } from './product.dto';
+import { PaginationResult } from '../shared/pagination';
+import { PaginationService } from '../shared/pagination';
+import { Item } from '../invoices/invoice.dto';
+import { DbManager } from '../shared/dbOrTx';
+import { Options } from 'src/types/options.types';
+import { SelectableMerchantUserSetting } from '../merchant-user/merchant-user.dto';
+export declare class ProductService {
+    private db;
+    private readonly paginationService;
+    private readonly dbManager;
+    baseFields: (keyof Product)[];
+    readonly model = "product";
+    private readonly logger;
+    constructor(db: KyselyDB, paginationService: PaginationService, dbManager: DbManager);
+    create(createProductDto: CreateProductDto, merchantUser: SelectableMerchantUserSetting): Promise<{
+        createdAt: Date;
+        description: string;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        name: string;
+        currency: "NGN";
+        type: "goods" | "services";
+        units: number | null;
+        categoryReference: string | null;
+        price: string;
+        images: string[] | null;
+    }>;
+    findAll(options: QueryableProduct): Promise<PaginationResult<SelectableProduct>>;
+    findOne(reference: string, merchantReference: string): Promise<{
+        createdAt: Date;
+        description: string;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        name: string;
+        currency: "NGN";
+        type: "goods" | "services";
+        units: number | null;
+        categoryReference: string | null;
+        price: string;
+        images: string[] | null;
+    }>;
+    update(reference: string, merchantReference: string, updateProductDto: UpdateableProduct): Promise<{
+        createdAt: Date;
+        description: string;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        name: string;
+        currency: "NGN";
+        type: "goods" | "services";
+        units: number | null;
+        categoryReference: string | null;
+        price: string;
+        images: string[] | null;
+    }>;
+    manageUnits(ProductListDto: Item[], options?: Options): Promise<import("kysely").UpdateResult[]>;
+    remove(reference: string, merchantReference: string): Promise<{
+        createdAt: Date;
+        description: string;
+        merchantReference: string;
+        reference: string;
+        updatedAt: Date;
+        name: string;
+        currency: "NGN";
+        type: "goods" | "services";
+        units: number | null;
+        categoryReference: string | null;
+        price: string;
+        images: string[] | null;
+    }[]>;
+}

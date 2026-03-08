@@ -1,0 +1,75 @@
+import { HttpStatus } from '@nestjs/common';
+import { SettingsService } from './settings.service';
+import { UpdateableSetting } from './setting.dto';
+export declare class SettingsController {
+    private readonly settingsService;
+    constructor(settingsService: SettingsService);
+    findOne(merchantReference: string): Promise<{
+        statusCode: HttpStatus;
+        message: string;
+        data: {
+            accountName: string | null;
+            accountNumber: string | null;
+            bankListId: number | null;
+            biometricEnabled: boolean;
+            createdAt: Date;
+            customerAddress: boolean;
+            customerEmail: boolean;
+            customerName: boolean;
+            customerPhone: boolean;
+            description: string | null;
+            email: string | null;
+            emailSync: boolean;
+            instagram: string | null;
+            location: string | null;
+            logo: string | null;
+            merchantPrefix: string;
+            merchantReference: string;
+            merchantStatus: string[];
+            merchantStatusEnabled: boolean;
+            notification: string[];
+            primaryColor: string | null;
+            reference: string;
+            secondaryColor: string | null;
+            slogan: string | null;
+            termsAndConditions: string | null;
+            twitter: string | null;
+            updatedAt: Date;
+            whatsapp: string | null;
+        };
+    }>;
+    update(merchantReference: string, updateSettingDto: UpdateableSetting): Promise<{
+        statusCode: HttpStatus;
+        message: string;
+        data: {
+            accountName: string | null;
+            accountNumber: string | null;
+            bankListId: number | null;
+            biometricEnabled: boolean;
+            createdAt: Date;
+            customerAddress: boolean;
+            customerEmail: boolean;
+            customerName: boolean;
+            customerPhone: boolean;
+            description: string | null;
+            email: string | null;
+            emailSync: boolean;
+            instagram: string | null;
+            location: string | null;
+            logo: string | null;
+            merchantPrefix: string;
+            merchantReference: string;
+            merchantStatus: string[];
+            merchantStatusEnabled: boolean;
+            notification: string[];
+            primaryColor: string | null;
+            reference: string;
+            secondaryColor: string | null;
+            slogan: string | null;
+            termsAndConditions: string | null;
+            twitter: string | null;
+            updatedAt: Date;
+            whatsapp: string | null;
+        };
+    }>;
+}
